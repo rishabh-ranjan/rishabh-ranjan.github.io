@@ -1,6 +1,9 @@
-@article{kothapalli2026tlp,
-    title={Tabular-Language Predictor: Empowering {LLMs} with Tabular In-Context Learning},
-    author={Vignesh Kothapalli and Vid Kocijan and Abdullah Alchihabi and Aaron Zolnai-Lucas and Rishabh Ranjan and Myunghwan Kim and Matthias Fey and Jure Leskovec},
-    journal={arXiv preprint arXiv:2612.11190},
-    year={2026}
+@misc{kothapalli2026tabularlanguagepredictorempoweringllms,
+      title={Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning},
+      author={Vignesh Kothapalli and Vid Kocijan and Abdullah Alchihabi and Aaron Zolnai-Lucas and Rishabh Ranjan and Myunghwan Kim and Matthias Fey and Jure Leskovec},
+      year={2026},
+      eprint={2612.11190},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.11190},
 }
