@@ -1,12 +1,102 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 
+:root {
+	color-scheme: light dark;
+	--bg: #fff;
+	--text: #333;
+	--heading: #000;
+	--link: green;
+	--award: red;
+	--underline: #000;
+	--muted: #888;
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #161718;
+	--text: #d4d6d8;
+	--heading: #f0f2f4;
+	--link: #5ec272;
+	--award: #f46a6a;
+	--underline: #c8ccd0;
+	--muted: #8a8f96;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #161718;
+		--text: #d4d6d8;
+		--heading: #f0f2f4;
+		--link: #5ec272;
+		--award: #f46a6a;
+		--underline: #c8ccd0;
+		--muted: #8a8f96;
+	}
+}
+
 body {
-	color: #333;
+	background-color: var(--bg);
+	color: var(--text);
 	font-family: "Open Sans", sans-serif;
 	line-height: 1.5;
 	max-width: 720px;
 	margin: auto;
 	padding: 1em;
+}
+
+.theme-bar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 0.5rem;
+}
+
+#theme-toggle {
+	background: none;
+	border: none;
+	padding: 0.5rem;
+	margin: -0.5rem;
+	color: var(--muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	transition: color 0.15s ease;
+}
+
+#theme-toggle:hover, #theme-toggle:focus-visible {
+	color: var(--link);
+}
+
+#theme-toggle:focus-visible {
+	outline: 2px solid var(--link);
+	outline-offset: -2px;
+}
+
+#theme-toggle .icon-sun {
+	display: none;
+}
+
+:root[data-theme="dark"] #theme-toggle .icon-sun {
+	display: block;
+}
+
+:root[data-theme="dark"] #theme-toggle .icon-moon {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) #theme-toggle .icon-sun {
+		display: block;
+	}
+
+	:root:not([data-theme="light"]) #theme-toggle .icon-moon {
+		display: none;
+	}
 }
 
 #profile_pic {
@@ -15,7 +105,7 @@ body {
 }
 
 h1, h2 {
-	color: #000;
+	color: var(--heading);
 	font-family: Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Cambria, Georgia, serif;
 	font-weight: normal;
 }
@@ -49,9 +139,8 @@ li {
 }
 
 a {
-	color: green;
+	color: var(--link);
 	text-decoration: none;
-	/* border-bottom: solid 1px; */
 }
 
 a:active, a:focus, a:hover {
@@ -59,17 +148,17 @@ a:active, a:focus, a:hover {
 }
 
 a:visited {
-	color: green;
+	color: var(--link);
 }
 
 a.award, a.award:visited, a.award:hover, a.award:active, a.award:focus {
-	color: red;
+	color: var(--award);
 	font-weight: bold;
 }
 
 u {
 	text-decoration: none;
-	border-bottom: 1px solid black;
+	border-bottom: 1px solid var(--underline);
 }
 
 b {
@@ -78,8 +167,7 @@ b {
 
 footer {
 	margin-top: 3rem;
-	color: #888;
+	color: var(--muted);
 	font-size: 0.9rem;
 	text-align: center;
 }
-
