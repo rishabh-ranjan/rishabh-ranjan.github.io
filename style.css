@@ -48,6 +48,10 @@ body {
 	padding: 1em;
 }
 
+.title-tail {
+	white-space: nowrap;
+}
+
 #theme-toggle {
 	background: none;
 	border: none;
@@ -63,12 +67,6 @@ body {
 	justify-content: center;
 	border-radius: 4px;
 	transition: color 0.15s ease;
-}
-
-@media (max-width: 390px) {
-	#theme-toggle {
-		margin-left: 0.4rem;
-	}
 }
 
 #theme-toggle:hover, #theme-toggle:focus-visible {
@@ -105,6 +103,28 @@ body {
 #profile_pic {
 	float: right;
 	width: 130px;
+	margin: 0 0 0 1.25rem;
+}
+
+@media (max-width: 600px) {
+	#profile_pic {
+		margin: 0 0 1.5rem 1rem;
+	}
+
+	h3 {
+		clear: both;
+	}
+}
+
+@media (max-width: 390px) {
+	#theme-toggle {
+		margin-left: 0.4rem;
+	}
+
+	#profile_pic {
+		width: 112px;
+		margin: 0 0 1.5rem 0.75rem;
+	}
 }
 
 h1, h2 {
